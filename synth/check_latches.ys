@@ -1,0 +1,7 @@
+# yosys：读入线答，检查锁存推断
+read_verilog ../rtl/line_ack_slave.v ../rtl/line_ack_top.v
+hierarchy -check -top line_ack_top
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+stat
+write_verilog -noattr /tmp/lineack_synth_out.v
